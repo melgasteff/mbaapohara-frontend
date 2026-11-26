@@ -13,8 +13,9 @@
 // son inventados. Los resultados se repiten porque los números al azar salen de una semilla fija.
 
 const API = process.env.API_URL ?? 'http://localhost:3000';
-const PASSWORD = 'Demo-Manual-2026!';
-const ADMIN = 'admin@demo.mbaapohara.test';
+// En producción, DEMO_PASSWORD y DEMO_ADMIN se pasan por el entorno: la contraseña local está en este archivo público.
+const PASSWORD = process.env.DEMO_PASSWORD ?? 'Demo-Manual-2026!';
+const ADMIN = process.env.DEMO_ADMIN ?? 'admin@demo.mbaapohara.test';
 
 // ---------- números al azar con semilla fija ----------
 let seed = 20261126;
@@ -25,8 +26,22 @@ const pick = (list) => list[Math.floor(rand() * list.length)];
 let ipCounter = 10;
 const nextIp = () => `10.0.${Math.floor(ipCounter / 250)}.${(ipCounter++ % 250) + 1}`;
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Detrás del proxy de Render, X-Forwarded-For no cambia la IP: con 429 se espera a que pase el minuto y se reintenta.
 async function call(method, path, { token, body, ip, ok = [200, 201] } = {}) {
-    const res = await fetch(API + path, {
+    for (let intento = 0; ; intento++) {
+        const res = await send(method, path, { token, body, ip });
+        if (res.status === 429 && intento < 70) { await sleep(20_000); continue; }
+        const text = await res.text();
+        const data = text ? JSON.parse(text) : null;
+        if (!ok.includes(res.status)) throw new Error(`${method} ${path} → ${res.status}: ${text.slice(0, 300)}`);
+        return data;
+    }
+}
+
+function send(method, path, { token, body, ip }) {
+    return fetch(API + path, {
         method,
         headers: {
             'Content-Type': 'application/json',
@@ -35,10 +50,6 @@ async function call(method, path, { token, body, ip, ok = [200, 201] } = {}) {
         },
         body: body === undefined ? undefined : JSON.stringify(body),
     });
-    const text = await res.text();
-    const data = text ? JSON.parse(text) : null;
-    if (!ok.includes(res.status)) throw new Error(`${method} ${path} → ${res.status}: ${text.slice(0, 300)}`);
-    return data;
 }
 
 async function all(path, token) {
@@ -154,7 +165,8 @@ async function main() {
     const modalidades = Object.fromEntries((await all('/work-modes')).map((m) => [m.nombre, m.id]));
     const criterios = (await call('GET', '/criteria')).flatMap((c) => c.items.map((i) => i.codigo));
 
-    for (const descripcion of CARGOS_NUEVOS) await call('POST', '/jobs', { token: admin, body: { descripcion } });
+    // En una base que ya tiene alguno de estos cargos, el repetido responde 409 y se sigue.
+    for (const descripcion of CARGOS_NUEVOS) await call('POST', '/jobs', { token: admin, body: { descripcion }, ok: [201, 409] });
     const cargos = Object.fromEntries((await all('/jobs')).map((j) => [j.descripcion, j.id]));
     console.log(`Cargos: ${Object.keys(cargos).length}; criterios: ${criterios.length}`);
 
