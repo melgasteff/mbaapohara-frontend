@@ -76,13 +76,14 @@
   <div class="wrap rights__in">
     <span class="mb-disco mb-disco--crema mb-disco--xl"><img src="/marca/iconos/11-obrero.svg" alt="" width="128" height="128" /></span>
     <div class="rights__text">
-      <p class="sobretitulo">Próximamente</p>
+      <p class="sobretitulo">La ley, en palabras simples</p>
       <h2 id="derechos">Conocé tus derechos</h2>
-      <p>Guías cortas, en palabras simples, sobre lo que la ley laboral paraguaya te garantiza. Para que sepas qué preguntar antes de aceptar un trabajo.</p>
+      <p>Lo que la ley laboral paraguaya te garantiza sobre cada tema que pregunta la reseña, con el artículo para buscarlo. Para que sepas qué preguntar antes de aceptar un trabajo.</p>
+      <a class="mb-btn mb-btn-secondary rights__all" routerLink="/derechos">Ver todos los derechos</a>
     </div>
     <ol class="rights__list">
-      @for (topic of rights; track topic; let i = $index) {
-        <li><span aria-hidden="true">{{ i + 1 }}</span>{{ topic }}</li>
+      @for (topic of rights; track topic.ancla; let i = $index) {
+        <li><a routerLink="/derechos" [fragment]="topic.ancla"><span aria-hidden="true">{{ i + 1 }}</span>{{ topic.tema }}</a></li>
       }
     </ol>
   </div>

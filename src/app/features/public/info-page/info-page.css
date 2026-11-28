@@ -38,9 +38,11 @@ article > section:focus { outline: none; }
   .hero__in { padding-top: var(--space-7); padding-bottom: 40px; }
   .hero__art { display: inline-flex; }
   h1 { font-size: 48px; line-height: 52px; }
-  .keys ul, .more ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .keys ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
+  .more ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .body { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: var(--space-8); align-items: start; padding-top: var(--space-7); }
   .index { position: sticky; top: var(--space-5); display: flex; flex-direction: column; }
   .index .sobretitulo { margin-bottom: var(--space-2); color: var(--noche-suave); }

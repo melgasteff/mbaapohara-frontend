@@ -1,11 +1,13 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input, model, signal, viewChild } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { LucideArrowLeft, LucideCircleCheck } from '@lucide/angular';
+import { RouterLink } from '@angular/router';
+import { LucideArrowLeft, LucideCircleCheck, LucideScale } from '@lucide/angular';
 import { CriteriaCategory, ReviewOption } from '../../../../core/models/review';
 import { AnswerGroup } from '../../../../shared/ui/answer-group/answer-group';
 import { answerKind, Tag } from '../../../../shared/ui/tag/tag';
 import { advance, Answers, answeredCount, answerSummary, CriteriaPosition, firstPending } from '../criteria-progress';
 import { ReviewForm } from '../review-form';
+import { RIGHT_CODES } from '../../../public/rights/rights.data';
 
 /** Respondidas que se ven sin abrir la lista completa. */
 const RECENT = 2;
@@ -13,7 +15,7 @@ const RECENT = 2;
 /** Paso 3: una pregunta a la vez (R2, todas obligatorias). Los criterios vienen de la API, nunca del código. */
 @Component({
   selector: 'app-step-criteria',
-  imports: [ReactiveFormsModule, AnswerGroup, Tag, LucideArrowLeft, LucideCircleCheck],
+  imports: [ReactiveFormsModule, RouterLink, AnswerGroup, Tag, LucideArrowLeft, LucideCircleCheck, LucideScale],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './step.css',
   styles: `
@@ -44,6 +46,7 @@ const RECENT = 2;
     .question:focus, .closing:focus { outline: none; }
     .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-3); min-height: 44px; }
     .foot .mb-link-btn { font-size: 14px; }
+    .law { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--azul-texto); text-underline-offset: 3px; }
     .next { text-align: center; }
     .closing { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 30px; font-weight: 700; }
     .closing svg { flex: none; color: var(--azul-texto); }
@@ -105,6 +108,12 @@ const RECENT = 2;
         <div class="block mb-entra">
           <p class="muted"><strong>Pregunta {{ position().pregunta + 1 }} de {{ category().items.length }}</strong></p>
           <h2 class="question" [id]="'crit-' + item.codigo" tabindex="-1" #heading>{{ item.texto }}</h2>
+          <!-- En otra pestaña, para no salir del asistente. Solo si el criterio tiene su derecho en /derechos (3.7). -->
+          @if (hasRight(item.codigo)) {
+            <a class="law" routerLink="/derechos" [fragment]="item.codigo" target="_blank" rel="noopener">
+              <svg lucideScale [size]="16" aria-hidden="true"></svg>¿Qué dice la ley?<span class="visually-hidden"> (se abre en otra pestaña)</span>
+            </a>
+          }
           <app-answer-group [formControl]="group().controls[item.codigo]" [options]="options()" [labelledBy]="'crit-' + item.codigo" (picked)="next()" />
           <div class="foot">
             <span class="muted">Al elegir, pasa sola a la siguiente.</span>
@@ -156,6 +165,10 @@ export class StepCriteria {
     const count = next.items.length;
     return `Después: ${next.nombre} (${count} ${count === 1 ? 'pregunta' : 'preguntas'}).`;
   });
+
+  protected hasRight(code: string): boolean {
+    return RIGHT_CODES.has(code);
+  }
 
   protected label(value: string): string {
     return this.options().find((option) => option.valor === value)?.etiqueta ?? value;

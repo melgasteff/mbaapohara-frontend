@@ -34,6 +34,7 @@ import { Logo } from '../../../shared/brand/logo/logo';
           <h2 id="pie-plataforma">Plataforma</h2>
           <a routerLink="/empresas">Empresas</a>
           <a routerLink="/panel">Indicadores</a>
+          <a routerLink="/derechos">Conocé tus derechos</a>
           <a routerLink="/publicar">Escribí tu reseña</a>
           <a routerLink="/como-moderamos">Cómo moderamos</a>
         </nav>

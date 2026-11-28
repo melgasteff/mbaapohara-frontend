@@ -31,6 +31,11 @@ export const PUBLIC_ROUTES: Routes = [
     loadComponent: () => import('./auth/sign-in/sign-in').then((m) => m.SignIn),
   },
   {
+    path: 'derechos',
+    title: 'Conocé tus derechos · Mbaapohara',
+    loadComponent: () => import('./rights/rights').then((m) => m.Rights),
+  },
+  {
     path: 'como-moderamos',
     title: 'Cómo moderamos · Mbaapohara',
     loadComponent: () => import('./legal/how-we-moderate').then((m) => m.HowWeModerate),

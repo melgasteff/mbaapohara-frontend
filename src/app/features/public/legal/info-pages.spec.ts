@@ -5,10 +5,11 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { INFO_PAGES, InfoPageId } from '../info-page/info-pages';
 import { HowWeModerate } from './how-we-moderate';
 import { Privacy } from './privacy';
+import { Rights } from '../rights/rights';
 import { Responsibility } from './responsibility';
 import { Terms } from './terms';
 
-const COMPONENTS: Record<InfoPageId, Type<unknown>> = { moderacion: HowWeModerate, privacidad: Privacy, terminos: Terms, responsabilidad: Responsibility };
+const COMPONENTS: Record<InfoPageId, Type<unknown>> = { derechos: Rights, moderacion: HowWeModerate, privacidad: Privacy, terminos: Terms, responsabilidad: Responsibility };
 const ids = Object.keys(COMPONENTS) as InfoPageId[];
 let fixture: ComponentFixture<unknown>;
 const el = () => fixture.nativeElement as HTMLElement;
@@ -33,7 +34,7 @@ describe('Páginas informativas', () => {
     expect(links.at(-1)).toBe('preguntas');
   });
 
-  it.each(ids)('%s: sin textos pendientes entre corchetes, y lleva a las otras tres', (id) => {
+  it.each(ids)('%s: sin textos pendientes entre corchetes, y lleva a las demás', (id) => {
     open(COMPONENTS[id]);
     expect(text()).not.toMatch(/\[[^\]]+\]/);
     const others = [...el().querySelectorAll('.more a')].map((a) => a.getAttribute('href'));

@@ -42,7 +42,9 @@ h1, h2, h3, p { margin: 0; }
 .rights h2 { font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.02em; }
 .rights__text p:last-child { max-width: 520px; font-size: 18px; line-height: 28px; color: var(--noche-suave); }
 .rights__list { flex: 1 1 300px; list-style: none; margin: 0; padding: 0; }
-.rights__list li { display: flex; align-items: center; gap: var(--space-4); padding: 14px 0; border-bottom: 1px solid var(--linea); font-size: 17px; line-height: 24px; font-weight: 600; }
+.rights__list li { border-bottom: 1px solid var(--linea); }
+.rights__list a { display: flex; align-items: center; gap: var(--space-4); padding: 14px 0; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--noche); }
+.rights__all { align-self: flex-start; }
 .rights__list li:last-child { border-bottom: 0; }
 .rights__list span { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radio-pildora); background: var(--amarillo); font-size: 14px; font-weight: 700; }
 

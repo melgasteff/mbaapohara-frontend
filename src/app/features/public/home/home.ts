@@ -42,7 +42,13 @@ export class Home {
   });
 
   // TODO(decision): temas propuestos por la lámina; se confirman con la tarea 3.7.
-  protected readonly rights = ['Jornada y horas extra', 'Aguinaldo y vacaciones', 'IPS y seguridad social', 'Despido y preaviso'];
+  /** Temas de «Conocé tus derechos», cada uno con su ancla en /derechos (el código del criterio). */
+  protected readonly rights = [
+    { tema: 'Jornada y horas extra', ancla: 'JL01' },
+    { tema: 'Aguinaldo y vacaciones', ancla: 'CP08' },
+    { tema: 'IPS y seguridad social', ancla: 'CP02' },
+    { tema: 'Maternidad y paternidad', ancla: 'JL07' },
+  ];
 
   constructor() {
     const destroyRef = inject(DestroyRef);

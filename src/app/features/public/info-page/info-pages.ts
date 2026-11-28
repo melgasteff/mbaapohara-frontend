@@ -1,6 +1,6 @@
 import { AccordionItem } from '../../../shared/ui/accordion/accordion';
 
-export type InfoPageId = 'moderacion' | 'privacidad' | 'terminos' | 'responsabilidad';
+export type InfoPageId = 'derechos' | 'moderacion' | 'privacidad' | 'terminos' | 'responsabilidad';
 
 export interface InfoPageData {
   ruta: string;
@@ -15,13 +15,47 @@ export interface InfoPageData {
   preguntas: AccordionItem[];
 }
 
-export const INFO_PAGE_ORDER: InfoPageId[] = ['moderacion', 'privacidad', 'terminos', 'responsabilidad'];
+export const INFO_PAGE_ORDER: InfoPageId[] = ['derechos', 'moderacion', 'privacidad', 'terminos', 'responsabilidad'];
 
 /**
  * Textos comunes de las páginas informativas. Resumen la política de moderación (mbaapohara-backend/docs/politica-moderacion.md)
  * y lo que el sistema hace hoy: si eso cambia, estos textos también. BORRADOR hasta que lo valide el tutor.
  */
 export const INFO_PAGES: Record<InfoPageId, InfoPageData> = {
+  // Derechos laborales (RF7, 3.7): el detalle de cada criterio está en features/public/rights/rights.data.ts.
+  derechos: {
+    ruta: '/derechos',
+    titulo: 'Conocé tus derechos',
+    bajada: 'Lo que la ley laboral paraguaya te garantiza sobre cada tema que pregunta la reseña, en palabras simples y con el artículo para buscarlo.',
+    ilustracion: '11-obrero',
+    claves: [
+      { titulo: 'Cada pregunta de la reseña es un derecho', texto: 'Acá está qué dice la ley sobre cada una.' },
+      { titulo: 'Con la fuente', texto: 'El artículo del Código del Trabajo o de la ley que lo establece.' },
+      { titulo: 'Es información general', texto: 'Para un caso concreto, consultá al Ministerio de Trabajo.' },
+    ],
+    indice: [
+      { id: 'CONTRATACION_PAGOS', texto: 'Contratación, formalidad y pagos' },
+      { id: 'JORNADA_LICENCIAS', texto: 'Jornada, descansos y licencias' },
+      { id: 'SEGURIDAD_TRATO', texto: 'Seguridad, trato y ambiente laboral' },
+    ],
+    preguntas: [
+      {
+        pregunta: '¿Esto reemplaza un asesoramiento legal?',
+        respuesta:
+          'No. Es un resumen de los textos de la ley vigentes en noviembre de 2026. Para un caso concreto, consultá al Ministerio de Trabajo, Empleo y Seguridad Social o a un abogado.',
+      },
+      {
+        pregunta: 'Si en mi reseña respondo «No», ¿se hace una denuncia?',
+        respuesta:
+          'No. Tu respuesta se suma, sin tu nombre, a los indicadores de la empresa. Mbaapohara no hace denuncias ni avisa a ningún organismo.',
+      },
+      {
+        pregunta: '¿Por qué la reseña pregunta por estos derechos y no por otros?',
+        respuesta:
+          'Salen del Código del Trabajo y se confirmaron con una encuesta a trabajadores. Otros temas, como los salarios por cargo, quedan para más adelante.',
+      },
+    ],
+  },
   moderacion: {
     ruta: '/como-moderamos',
     titulo: 'Cómo moderamos',
