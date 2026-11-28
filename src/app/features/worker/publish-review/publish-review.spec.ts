@@ -133,6 +133,15 @@ describe('Asistente', () => {
     expect(drafts.load()?.empresa.id).toBe(7);
   });
 
+  it('ofrece proponer la empresa y, con la empresa elegida, el local', async () => {
+    const link = (label: string) => [...el().querySelectorAll('a')].find((item) => item.textContent?.includes(label));
+    await open();
+    expect(link('Proponela')?.getAttribute('href')).toBe('/publicar/proponer');
+    expect(link('Proponelo')).toBeUndefined();
+    await open({ empresa: '7' });
+    expect(link('Proponelo')?.getAttribute('href')).toBe('/publicar/proponer?empresa=7');
+  });
+
   it('si la empresa pedida no existe, lo avisa y deja elegir otra', async () => {
     await open({ empresa: '99' }, { [`${API}/companies/99`]: 404 });
     expect(text()).toContain('ya no está disponible');

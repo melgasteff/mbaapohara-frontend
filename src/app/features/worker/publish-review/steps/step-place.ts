@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { LucideCircleAlert, LucideSearch } from '@lucide/angular';
 import { debounceTime, Subject } from 'rxjs';
 import { CompaniesApi } from '../../../../core/api/companies-api';
@@ -15,7 +16,7 @@ const TYPING_MS = 300;
 /** Paso 1: buscar la empresa y elegir el local. Con un solo local, queda elegido. */
 @Component({
   selector: 'app-step-place',
-  imports: [PageState, CompanySeal, LucideSearch, LucideCircleAlert],
+  imports: [RouterLink, PageState, CompanySeal, LucideSearch, LucideCircleAlert],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './step.css',
   styles: `
@@ -40,6 +41,7 @@ const TYPING_MS = 300;
     .info small { font-size: 14px; line-height: 20px; color: var(--noche-suave); }
     .none { margin: 0; padding: var(--space-4) 0; color: var(--noche-suave); }
     .where { margin: 0 0 10px; font-size: 22px; line-height: 28px; font-weight: 700; }
+    .propose { margin: var(--space-2) 0 0; font-size: 15px; line-height: 22px; color: var(--noche-suave); }
   `,
   template: `
     <div class="search">
@@ -71,6 +73,8 @@ const TYPING_MS = 300;
           }
         </ul>
         @if (found()!.length === 0) { <p class="none">No encontramos empresas con ese nombre. Probá con otra palabra.</p> }
+        <p class="propose">¿No está la empresa?
+          <a class="mb-link" routerLink="/publicar/proponer" [queryParams]="{ nombre: searched() || null }">Proponela</a></p>
       } @else {
         <app-page-state kind="loading" message="Buscando empresas…" />
       }
@@ -106,6 +110,10 @@ const TYPING_MS = 300;
         } @else {
           <app-page-state kind="loading" message="Cargando locales…" />
         }
+        @if (detail.hasValue()) {
+          <p class="propose">¿No está tu local?
+            <a class="mb-link" routerLink="/publicar/proponer" [queryParams]="{ empresa: companyId() }">Proponelo</a></p>
+        }
         @if (show('local')) {
           <p class="mb-help error" id="local-error"><svg lucideCircleAlert [size]="16" aria-hidden="true"></svg>Elegí el local.</p>
         }
@@ -123,6 +131,8 @@ export class StepPlace {
   private readonly api = inject(CompaniesApi);
   private readonly query = signal<CompaniesQuery>({ pageSize: RESULTS });
   protected readonly typed = new Subject<string>();
+  /** Lo último que se buscó, para no escribirlo de nuevo al proponer la empresa. */
+  protected readonly searched = signal('');
   protected readonly companies = this.api.listResource(this.query);
   protected readonly companyId = computed(() => this.company()?.id);
   protected readonly officeId = computed(() => this.office()?.id);
@@ -145,7 +155,10 @@ export class StepPlace {
   constructor() {
     this.typed
       .pipe(debounceTime(TYPING_MS), takeUntilDestroyed())
-      .subscribe((term) => this.query.set({ q: term.trim() || undefined, pageSize: RESULTS }));
+      .subscribe((term) => {
+        this.searched.set(term.trim());
+        this.query.set({ q: term.trim() || undefined, pageSize: RESULTS });
+      });
     effect(() => {
       if (!this.detail.hasValue()) return;
       const { id, locales } = this.detail.value();

@@ -80,6 +80,8 @@ async function main() {
         ['12b-publicar-paso2', '/publicar', 'trabajador', ['celular'], borrador(2)],
         ['12c-publicar-paso3', '/publicar', 'trabajador', ['celular', 'escritorio'], borrador(3)],
         ['12d-publicar-paso4', '/publicar', 'trabajador', ['celular', 'escritorio'], borrador(4)],
+        ['12e-proponer-empresa', `/publicar/proponer?nombre=${encodeURIComponent('Panadería Ejemplo')}`, 'trabajador', ['celular', 'escritorio']],
+        ['12f-proponer-local', `/publicar/proponer?empresa=${colegio}`, 'trabajador', ['celular']],
         ['13-mis-resenas', '/mis-resenas', 'trabajador', ['celular', 'escritorio']],
         ['14-mi-cuenta', '/mi-cuenta', 'trabajador', ['celular']],
         ['15-admin-moderacion', '/admin/moderacion', 'admin', ['escritorio', 'celular']],

@@ -134,35 +134,45 @@ esperar.
 derecha, la **vista previa** de cómo se va a publicar. Lo que se completa se guarda en el dispositivo: con **Guardar y
 salir** se puede seguir otro día, y al volver aparece «Retomamos la reseña que dejaste sin terminar».
 
-**Paso 1. Empresa y local.** Se busca la empresa y se elige el local. Si la empresa o el local todavía no están en
-el directorio, la interfaz no permite agregarlos: los da de alta la administración (F.3.4).
+**Paso 1. Empresa y local.** Se busca la empresa y se elige el local.
 
 ![Figura F.11](capturas/12-publicar-escritorio.png)
 
 *Figura F.11: Paso 1 del asistente: elegir la empresa y el local. Fuente: Elaboración propia.*
 
+Si la empresa no aparece, **¿No está la empresa? Proponela** abre un formulario con el nombre comercial, el rubro y
+el primer local (nombre, departamento, ciudad y una referencia opcional); el nombre que se buscó ya viene escrito. Si
+la empresa está pero falta el local, con la empresa elegida aparece **¿No está tu local? Proponelo**, que pide solo
+los datos del local. Lo propuesto queda **pendiente**: no aparece en el directorio ni en el asistente hasta que la
+administración lo aprueba (F.3.4). Si ya existe una empresa con ese nombre, o un local con ese nombre en la empresa,
+se avisa y no se envía. **Volver a tu reseña** regresa al asistente sin perder el borrador.
+
+![Figura F.12](capturas/12e-proponer-empresa-escritorio.png)
+
+*Figura F.12: Propuesta de una empresa nueva con su primer local. Fuente: Elaboración propia.*
+
 **Paso 2. Tu trabajo.** Cargo (de la lista o escrito a mano; uno nuevo se muestra como «Otro cargo» hasta que se
 aprueba), si se sigue trabajando ahí o no (en ese caso, solo el último año), tipo de contrato y modalidad.
 
-![Figura F.12](capturas/12b-publicar-paso2-celular.png)
+![Figura F.13](capturas/12b-publicar-paso2-celular.png)
 
-*Figura F.12: Paso 2: cargo, situación, tipo de contrato y modalidad. Fuente: Elaboración propia.*
+*Figura F.13: Paso 2: cargo, situación, tipo de contrato y modalidad. Fuente: Elaboración propia.*
 
 **Paso 3. Tus derechos.** Una pregunta por vez, agrupadas en tres temas: contratación, formalidad y pagos; jornada,
 descansos y licencias; y seguridad, trato y ambiente laboral. Cada una se responde con **Sí**, **En parte**, **No** o
 **No sé o no aplica**, y al elegir se pasa sola a la siguiente. Las respondidas se pueden cambiar con **Cambiar**.
 
-![Figura F.13](capturas/12c-publicar-paso3-escritorio.png)
+![Figura F.14](capturas/12c-publicar-paso3-escritorio.png)
 
-*Figura F.13: Paso 3: preguntas sobre el cumplimiento de derechos, con la vista previa. Fuente: Elaboración propia.*
+*Figura F.14: Paso 3: preguntas sobre el cumplimiento de derechos, con la vista previa. Fuente: Elaboración propia.*
 
 **Paso 4. Tu opinión.** Calificación general de 1 a 5 estrellas y dos textos, **Lo bueno** y **A mejorar**, de 50 a
 1.000 caracteres cada uno. Para que se publique sin demora, no hay que escribir nombres de personas, teléfonos ni
 correos. Se aceptan las reglas de publicación y se toca **Enviar reseña**.
 
-![Figura F.14](capturas/12d-publicar-paso4-escritorio.png)
+![Figura F.15](capturas/12d-publicar-paso4-escritorio.png)
 
-*Figura F.14: Paso 4: calificación y textos antes de enviar. Fuente: Elaboración propia.*
+*Figura F.15: Paso 4: calificación y textos antes de enviar. Fuente: Elaboración propia.*
 
 Al enviar, la reseña pasa por la moderación y puede terminar de tres formas:
 
@@ -179,9 +189,9 @@ motivo («Qué corregir») y el botón **Corregir la reseña**. Una publicada se
 edita, la versión anterior sigue visible hasta que se publique la nueva. Una en revisión no se puede editar hasta que
 se decida. Borrar pide confirmación.
 
-![Figura F.15](capturas/13-mis-resenas-escritorio.png)
+![Figura F.16](capturas/13-mis-resenas-escritorio.png)
 
-*Figura F.15: «Mis reseñas» con una reseña publicada, una en revisión y otra que necesita un cambio. Fuente:
+*Figura F.16: «Mis reseñas» con una reseña publicada, una en revisión y otra que necesita un cambio. Fuente:
 Elaboración propia.*
 
 ### F.2.4. Reportar una reseña
@@ -196,9 +206,9 @@ reseña una sola vez y no puede reportar las propias. La reseña sigue visible m
 términos. **Descargar mis datos** baja un archivo con la cuenta, todas las reseñas y los reportes. **Eliminar mi
 cuenta** pide la contraseña y borra la cuenta junto con todas sus reseñas, de forma definitiva.
 
-![Figura F.16](capturas/14-mi-cuenta-celular.png)
+![Figura F.17](capturas/14-mi-cuenta-celular.png)
 
-*Figura F.16: «Mi cuenta»: datos guardados, descarga y eliminación. Fuente: Elaboración propia.*
+*Figura F.17: «Mi cuenta»: datos guardados, descarga y eliminación. Fuente: Elaboración propia.*
 
 ---
 
@@ -221,9 +231,9 @@ elegir una se ven:
 500 caracteres, que la persona lee en «Mis reseñas» para corregirla. El objetivo interno es resolver cada caso en 48
 horas.
 
-![Figura F.17](capturas/15-admin-moderacion-escritorio.png)
+![Figura F.18](capturas/15-admin-moderacion-escritorio.png)
 
-*Figura F.17: Cola de revisión humana: motivo, confianza del modelo y texto, sin el autor. Fuente: Elaboración propia.*
+*Figura F.18: Cola de revisión humana: motivo, confianza del modelo y texto, sin el autor. Fuente: Elaboración propia.*
 
 ### F.3.2. Reportes
 
@@ -231,9 +241,9 @@ Los reportes se agrupan por reseña, con la cantidad y los motivos. **Mantener**
 publicada. **Retirar…** la oculta con un motivo: la persona lo ve en «Mis reseñas» y puede corregirla. Se decide con
 las reglas de moderación, nunca porque la reseña sea negativa.
 
-![Figura F.18](capturas/16-admin-reportes-escritorio.png)
+![Figura F.19](capturas/16-admin-reportes-escritorio.png)
 
-*Figura F.18: Reportes agrupados por reseña. Fuente: Elaboración propia.*
+*Figura F.19: Reportes agrupados por reseña. Fuente: Elaboración propia.*
 
 ### F.3.3. Solicitudes de empresas
 
@@ -241,25 +251,25 @@ Muestra los pedidos del formulario público con la reseña afectada. Se responde
 respuesta con **Responder…**: al registrarla se borran el nombre y el correo de quien escribió, y queda la respuesta.
 Si la reseña incumple las reglas, **Retirar la reseña…** la oculta.
 
-![Figura F.19](capturas/17-admin-solicitudes-escritorio.png)
+![Figura F.20](capturas/17-admin-solicitudes-escritorio.png)
 
-*Figura F.19: Solicitudes de empresas pendientes. Fuente: Elaboración propia.*
+*Figura F.20: Solicitudes de empresas pendientes. Fuente: Elaboración propia.*
 
 ### F.3.4. Empresas y locales
 
 Las pestañas separan las empresas **pendientes**, **aprobadas** y **rechazadas** y los **locales pendientes**. Las
-empresas y los locales que una cuenta propone a través de la API quedan pendientes: **Aprobar** los publica y
+empresas y los locales que una persona propone desde el paso 1 del asistente (F.2.2) quedan pendientes: **Aprobar** los publica y
 **Rechazar** los deja fuera, con confirmación. **Nueva
 empresa** da de alta una empresa con su primer local, ya aprobada. Desde una empresa aprobada se edita el nombre y el
 rubro y se gestionan sus locales. Una empresa con locales no se puede eliminar.
 
-![Figura F.20](capturas/18-admin-empresas-escritorio.png)
+![Figura F.21](capturas/18-admin-empresas-escritorio.png)
 
-*Figura F.20: Empresas pendientes de aprobación. Fuente: Elaboración propia.*
+*Figura F.21: Empresas pendientes de aprobación. Fuente: Elaboración propia.*
 
-![Figura F.21](capturas/21-admin-empresa-nueva-escritorio.png)
+![Figura F.22](capturas/21-admin-empresa-nueva-escritorio.png)
 
-*Figura F.21: Alta de una empresa con su primer local. Fuente: Elaboración propia.*
+*Figura F.22: Alta de una empresa con su primer local. Fuente: Elaboración propia.*
 
 ### F.3.5. Cargos
 
@@ -267,9 +277,9 @@ Lista los cargos de la lista y los propuestos desde las reseñas. Un propuesto s
 reseña muestra el cargo) o se **rechaza** (la reseña sigue mostrando «Otro cargo»). También se agregan y eliminan
 cargos, con confirmación.
 
-![Figura F.22](capturas/19-admin-cargos-escritorio.png)
+![Figura F.23](capturas/19-admin-cargos-escritorio.png)
 
-*Figura F.22: Cargos, con un cargo propuesto pendiente. Fuente: Elaboración propia.*
+*Figura F.23: Cargos, con un cargo propuesto pendiente. Fuente: Elaboración propia.*
 
 ### F.3.6. Criterios
 
@@ -278,9 +288,9 @@ texto (si ya tiene respuestas, pide confirmación) y el orden con las flechas, y
 interruptor. Un criterio no se borra: desactivado deja de pedirse y de mostrarse, y sus respuestas se conservan. El
 código (por ejemplo, CP01) no se puede cambiar.
 
-![Figura F.23](capturas/20-admin-criterios-escritorio.png)
+![Figura F.24](capturas/20-admin-criterios-escritorio.png)
 
-*Figura F.23: Administración de criterios por categoría. Fuente: Elaboración propia.*
+*Figura F.24: Administración de criterios por categoría. Fuente: Elaboración propia.*
 
 ---
 

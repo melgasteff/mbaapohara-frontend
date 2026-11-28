@@ -48,4 +48,19 @@ describe('CompaniesApi', () => {
     TestBed.tick();
     http.expectNone(() => true);
   });
+
+  it('propone una empresa con su primer local', () => {
+    const data = { nombre: 'Panadería Ejemplo', idRubro: 3, local: { nombre: 'Casa central', idCiudad: 7 } };
+    api.propose(data).subscribe();
+    const req = http.expectOne((r) => r.url.endsWith('/companies') && r.method === 'POST');
+    expect(req.request.body).toEqual(data);
+    req.flush({});
+  });
+
+  it('propone un local para una empresa', () => {
+    api.proposeOffice(4, { nombre: 'Sucursal Ejemplo', idCiudad: 7 }).subscribe();
+    const req = http.expectOne((r) => r.url.endsWith('/companies/4/offices') && r.method === 'POST');
+    expect(req.request.body).toEqual({ nombre: 'Sucursal Ejemplo', idCiudad: 7 });
+    req.flush({});
+  });
 });

@@ -8,6 +8,13 @@ export const WORKER_ROUTES: Routes = [
     loadComponent: () => import('./publish-review/publish-review').then((m) => m.PublishReview),
   },
   {
+    // Proponer una empresa o un local que no está en el paso 1 (queda pendiente de aprobación).
+    path: 'proponer',
+    title: 'Proponé una empresa o un local · Mbaapohara',
+    data: { encabezado: 'foco', tarea: 'Proponer una empresa o un local' },
+    loadComponent: () => import('./propose-place/propose-place').then((m) => m.ProposePlace),
+  },
+  {
     // Edición de una reseña propia (3.4): el mismo asistente, con la última versión cargada.
     path: ':id/editar',
     title: 'Editá tu reseña · Mbaapohara',
